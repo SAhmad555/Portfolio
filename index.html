@@ -1,0 +1,381 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Shahbaz Ahmad — Senior .NET Developer</title>
+<meta name="description" content="Shahbaz Ahmad — Senior .NET Developer with 14 years of experience in enterprise applications, SQL Server, legacy modernization, and Azure DevOps.">
+<style>
+  :root {
+    --bg: #0b1120;
+    --bg-soft: #111a2e;
+    --card: #16213a;
+    --border: #24314f;
+    --text: #e4e9f4;
+    --muted: #93a1bd;
+    --accent: #38bdf8;
+    --accent-2: #818cf8;
+    --accent-soft: rgba(56, 189, 248, 0.12);
+    --max: 1080px;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: "Segoe UI", system-ui, -apple-system, Roboto, Helvetica, Arial, sans-serif;
+    line-height: 1.65;
+    -webkit-font-smoothing: antialiased;
+  }
+  a { color: var(--accent); text-decoration: none; }
+  a:hover { text-decoration: underline; }
+  .wrap { max-width: var(--max); margin: 0 auto; padding: 0 24px; }
+
+  /* ── Nav ─────────────────────────────── */
+  nav {
+    position: sticky; top: 0; z-index: 50;
+    background: rgba(11, 17, 32, 0.85);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--border);
+  }
+  .nav-inner {
+    max-width: var(--max); margin: 0 auto; padding: 14px 24px;
+    display: flex; align-items: center; justify-content: space-between; gap: 16px;
+  }
+  .logo { font-weight: 700; font-size: 1.05rem; color: var(--text); letter-spacing: 0.02em; }
+  .logo span { color: var(--accent); }
+  .nav-links { display: flex; gap: 22px; flex-wrap: wrap; }
+  .nav-links a { color: var(--muted); font-size: 0.92rem; }
+  .nav-links a:hover { color: var(--text); text-decoration: none; }
+
+  /* ── Hero ────────────────────────────── */
+  header {
+    padding: 96px 0 80px;
+    background:
+      radial-gradient(ellipse 60% 50% at 70% 20%, rgba(129, 140, 248, 0.14), transparent),
+      radial-gradient(ellipse 50% 40% at 20% 80%, rgba(56, 189, 248, 0.10), transparent);
+  }
+  .kicker {
+    display: inline-block; padding: 5px 14px; border-radius: 999px;
+    background: var(--accent-soft); color: var(--accent);
+    font-size: 0.8rem; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase;
+    margin-bottom: 20px;
+  }
+  h1 { font-size: clamp(2.2rem, 5vw, 3.4rem); line-height: 1.12; letter-spacing: -0.02em; }
+  h1 .grad {
+    background: linear-gradient(90deg, var(--accent), var(--accent-2));
+    -webkit-background-clip: text; background-clip: text; color: transparent;
+  }
+  .tagline { margin-top: 20px; max-width: 640px; color: var(--muted); font-size: 1.13rem; }
+  .hero-cta { margin-top: 34px; display: flex; gap: 14px; flex-wrap: wrap; }
+  .btn {
+    display: inline-block; padding: 12px 26px; border-radius: 10px;
+    font-weight: 600; font-size: 0.95rem; transition: transform 0.15s ease, box-shadow 0.15s ease;
+  }
+  .btn:hover { text-decoration: none; transform: translateY(-2px); }
+  .btn-primary {
+    background: linear-gradient(90deg, var(--accent), var(--accent-2));
+    color: #0b1120; box-shadow: 0 4px 20px rgba(56, 189, 248, 0.25);
+  }
+  .btn-ghost { border: 1px solid var(--border); color: var(--text); background: var(--bg-soft); }
+  .hero-stats { margin-top: 56px; display: flex; gap: 40px; flex-wrap: wrap; }
+  .stat .num { font-size: 1.9rem; font-weight: 700; color: var(--accent); }
+  .stat .lbl { color: var(--muted); font-size: 0.88rem; }
+
+  /* ── Sections ────────────────────────── */
+  section { padding: 76px 0; }
+  section:nth-of-type(even) { background: var(--bg-soft); }
+  .sec-kicker { color: var(--accent); font-weight: 600; font-size: 0.82rem; letter-spacing: 0.1em; text-transform: uppercase; }
+  h2 { font-size: 1.9rem; margin: 8px 0 18px; letter-spacing: -0.01em; }
+  .sec-intro { color: var(--muted); max-width: 700px; margin-bottom: 40px; }
+
+  /* ── About ───────────────────────────── */
+  .about-grid { display: grid; grid-template-columns: 1.4fr 1fr; gap: 40px; align-items: start; }
+  .about-grid p { color: var(--muted); margin-bottom: 16px; }
+  .about-grid p strong { color: var(--text); }
+  .fact-card {
+    background: var(--card); border: 1px solid var(--border); border-radius: 14px; padding: 26px;
+  }
+  .fact-card h3 { font-size: 1rem; margin-bottom: 14px; }
+  .fact-card ul { list-style: none; }
+  .fact-card li { padding: 8px 0; border-bottom: 1px solid var(--border); color: var(--muted); font-size: 0.93rem; display: flex; justify-content: space-between; gap: 12px; }
+  .fact-card li:last-child { border-bottom: none; }
+  .fact-card li span:last-child { color: var(--text); font-weight: 600; text-align: right; }
+
+  /* ── Skills ──────────────────────────── */
+  .skills-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; }
+  .skill-card {
+    background: var(--card); border: 1px solid var(--border); border-radius: 14px; padding: 28px;
+    transition: transform 0.15s ease, border-color 0.15s ease;
+  }
+  .skill-card:hover { transform: translateY(-4px); border-color: var(--accent); }
+  .skill-card .icon {
+    width: 44px; height: 44px; border-radius: 10px; display: flex; align-items: center; justify-content: center;
+    background: var(--accent-soft); font-size: 1.3rem; margin-bottom: 16px;
+  }
+  .skill-card h3 { font-size: 1.08rem; margin-bottom: 10px; }
+  .skill-card p { color: var(--muted); font-size: 0.92rem; margin-bottom: 14px; }
+  .tags { display: flex; flex-wrap: wrap; gap: 8px; }
+  .tag {
+    background: var(--bg); border: 1px solid var(--border); border-radius: 999px;
+    padding: 4px 12px; font-size: 0.78rem; color: var(--muted);
+  }
+
+  /* ── Experience ──────────────────────── */
+  .timeline { position: relative; padding-left: 28px; max-width: 780px; }
+  .timeline::before {
+    content: ""; position: absolute; left: 6px; top: 6px; bottom: 6px; width: 2px;
+    background: linear-gradient(var(--accent), var(--accent-2), transparent);
+  }
+  .t-item { position: relative; padding-bottom: 44px; }
+  .t-item:last-child { padding-bottom: 0; }
+  .t-item::before {
+    content: ""; position: absolute; left: -28px; top: 7px; width: 14px; height: 14px;
+    border-radius: 50%; background: var(--bg); border: 3px solid var(--accent);
+  }
+  .t-date { color: var(--accent); font-size: 0.85rem; font-weight: 600; letter-spacing: 0.04em; }
+  .t-item h3 { font-size: 1.15rem; margin: 6px 0 2px; }
+  .t-org { color: var(--muted); font-size: 0.92rem; margin-bottom: 12px; }
+  .t-item ul { color: var(--muted); font-size: 0.94rem; padding-left: 20px; }
+  .t-item li { margin-bottom: 8px; }
+
+  /* ── Certifications ──────────────────── */
+  .cert-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 22px; max-width: 860px; }
+  .cert-card {
+    background: var(--card); border: 1px solid var(--border); border-radius: 14px; padding: 28px;
+    display: flex; gap: 18px; align-items: flex-start;
+  }
+  .cert-card .icon {
+    flex-shrink: 0; width: 48px; height: 48px; border-radius: 12px;
+    background: var(--accent-soft); display: flex; align-items: center; justify-content: center; font-size: 1.4rem;
+  }
+  .cert-card h3 { font-size: 1.05rem; margin-bottom: 4px; }
+  .cert-card .status { display: inline-block; margin-bottom: 8px; font-size: 0.75rem; font-weight: 700; letter-spacing: 0.05em; text-transform: uppercase; color: var(--accent-2); }
+  .cert-card p { color: var(--muted); font-size: 0.9rem; }
+
+  /* ── Contact ─────────────────────────── */
+  .contact-box {
+    background: linear-gradient(135deg, rgba(56,189,248,0.10), rgba(129,140,248,0.10));
+    border: 1px solid var(--border); border-radius: 18px; padding: 56px 40px; text-align: center;
+  }
+  .contact-box h2 { margin-bottom: 12px; }
+  .contact-box p { color: var(--muted); max-width: 520px; margin: 0 auto 30px; }
+  .contact-links { display: flex; gap: 14px; justify-content: center; flex-wrap: wrap; }
+
+  footer { padding: 34px 0; text-align: center; color: var(--muted); font-size: 0.85rem; border-top: 1px solid var(--border); }
+
+  /* ── Reveal animation ────────────────── */
+  .reveal { opacity: 0; transform: translateY(18px); transition: opacity 0.6s ease, transform 0.6s ease; }
+  .reveal.visible { opacity: 1; transform: none; }
+
+  /* ── Responsive ──────────────────────── */
+  @media (max-width: 860px) {
+    .skills-grid { grid-template-columns: 1fr; }
+    .about-grid { grid-template-columns: 1fr; }
+    .cert-grid { grid-template-columns: 1fr; }
+    .nav-links { display: none; }
+    header { padding: 64px 0 56px; }
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-inner">
+    <div class="logo">Shahbaz<span>.</span>Ahmad</div>
+    <div class="nav-links">
+      <a href="#about">About</a>
+      <a href="#skills">Skills</a>
+      <a href="#experience">Experience</a>
+      <a href="#certifications">Certifications</a>
+      <a href="#contact">Contact</a>
+    </div>
+  </div>
+</nav>
+
+<header>
+  <div class="wrap">
+    <span class="kicker">Senior .NET Developer</span>
+    <h1>Building &amp; modernizing<br><span class="grad">enterprise software</span> for 14 years.</h1>
+    <p class="tagline">
+      I'm Shahbaz Ahmad, a software engineer based in Lahore, Pakistan. I specialize in the full
+      Microsoft stack — .NET, C#, and SQL Server — with deep experience keeping large, business-critical
+      legacy systems alive, healthy, and moving toward the cloud.
+    </p>
+    <div class="hero-cta">
+      <a class="btn btn-primary" href="#contact">Get in touch</a>
+      <a class="btn btn-ghost" href="#experience">View experience</a>
+    </div>
+    <div class="hero-stats">
+      <div class="stat"><div class="num">14+</div><div class="lbl">Years of experience</div></div>
+      <div class="stat"><div class="num">.NET</div><div class="lbl">Core specialty</div></div>
+      <div class="stat"><div class="num">SQL</div><div class="lbl">Server &amp; T-SQL expert</div></div>
+      <div class="stat"><div class="num">Azure</div><div class="lbl">DevOps in progress</div></div>
+    </div>
+  </div>
+</header>
+
+<section id="about">
+  <div class="wrap reveal">
+    <div class="sec-kicker">About</div>
+    <h2>The developer who keeps the lights on — and upgrades them</h2>
+    <div class="about-grid">
+      <div>
+        <p>
+          Most of the software that runs the world isn't greenfield — it's <strong>large, long-lived
+          enterprise systems</strong> that businesses depend on every single day. That's where I've spent
+          my career: understanding them deeply, extending them safely, and modernizing them step by step.
+        </p>
+        <p>
+          Over 14 years I've worked across the entire Microsoft ecosystem — from classic
+          <strong>WinForms and ASP.NET WebForms</strong> applications through to modern
+          <strong>.NET</strong>, migrating decade-old Visual Studio projects to modern MSBuild pipelines,
+          untangling legacy dependencies, and tuning <strong>SQL Server</strong> databases that hold
+          millions of business records.
+        </p>
+        <p>
+          Today I'm channelling that experience toward the cloud: pursuing <strong>Microsoft Azure
+          certifications (AZ-104 &amp; AZ-400)</strong> to bring proper infrastructure automation and
+          CI/CD discipline to the kind of systems I know best.
+        </p>
+      </div>
+      <div class="fact-card">
+        <h3>Quick facts</h3>
+        <ul>
+          <li><span>Location</span><span>Lahore, Pakistan</span></li>
+          <li><span>Experience</span><span>14+ years</span></li>
+          <li><span>Core stack</span><span>.NET / C# / SQL Server</span></li>
+          <li><span>Focus</span><span>Legacy modernization</span></li>
+          <li><span>Learning</span><span>Azure (AZ-104, AZ-400)</span></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="skills">
+  <div class="wrap reveal">
+    <div class="sec-kicker">Skills</div>
+    <h2>What I work with</h2>
+    <p class="sec-intro">A career built on the Microsoft stack, now extending into cloud and DevOps tooling.</p>
+    <div class="skills-grid">
+      <div class="skill-card">
+        <div class="icon">⚙️</div>
+        <h3>.NET Development</h3>
+        <p>Enterprise application development across the full history of the .NET platform — desktop, web, and services.</p>
+        <div class="tags">
+          <span class="tag">C#</span><span class="tag">VB.NET</span><span class="tag">ASP.NET</span>
+          <span class="tag">WinForms</span><span class="tag">Web API</span><span class="tag">.NET Framework → .NET</span>
+        </div>
+      </div>
+      <div class="skill-card">
+        <div class="icon">🗄️</div>
+        <h3>SQL Server &amp; Data</h3>
+        <p>Database design, complex T-SQL, performance tuning, and safe schema evolution on production systems.</p>
+        <div class="tags">
+          <span class="tag">SQL Server</span><span class="tag">T-SQL</span><span class="tag">Stored Procedures</span>
+          <span class="tag">Query Tuning</span><span class="tag">SSMS</span><span class="tag">Data Migration</span>
+        </div>
+      </div>
+      <div class="skill-card">
+        <div class="icon">🚀</div>
+        <h3>Legacy Modernization &amp; DevOps</h3>
+        <p>Migrating aging codebases to modern tooling and building the automation to keep them shippable.</p>
+        <div class="tags">
+          <span class="tag">MSBuild</span><span class="tag">Git</span><span class="tag">Azure DevOps</span>
+          <span class="tag">CI/CD Pipelines</span><span class="tag">Project Migration</span><span class="tag">Azure</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="experience">
+  <div class="wrap reveal">
+    <div class="sec-kicker">Experience</div>
+    <h2>Professional journey</h2>
+    <p class="sec-intro">14 years of hands-on engineering on business-critical systems.</p>
+    <div class="timeline">
+      <div class="t-item">
+        <div class="t-date">2012 — Present</div>
+        <h3>Senior .NET Developer</h3>
+        <div class="t-org">Giant Group · Lahore, Pakistan</div>
+        <ul>
+          <li>Develop and maintain large-scale enterprise .NET applications supporting core business operations.</li>
+          <li>Modernized legacy Visual Studio–era projects to modern MSBuild-based builds, enabling automated, repeatable compilation without IDE dependence.</li>
+          <li>Design, optimize, and maintain SQL Server databases — complex T-SQL, stored procedures, and performance tuning against production workloads.</li>
+          <li>Integrate line-of-business systems: document imaging, FTP-based file exchange, and third-party services.</li>
+          <li>Own issues end-to-end: from ticket triage and root-cause analysis through fix, testing, and deployment.</li>
+        </ul>
+      </div>
+      <div class="t-item">
+        <div class="t-date">Ongoing</div>
+        <h3>Cloud &amp; DevOps Transition</h3>
+        <div class="t-org">Professional development</div>
+        <ul>
+          <li>Preparing for Microsoft Azure Administrator (AZ-104) certification — compute, networking, storage, and identity on Azure.</li>
+          <li>Preparing for Azure DevOps Engineer Expert (AZ-400) — CI/CD pipelines, infrastructure as code, and release management.</li>
+          <li>Applying DevOps practices to real legacy codebases: source control hygiene, scripted builds, and automated deployment paths.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="certifications">
+  <div class="wrap reveal">
+    <div class="sec-kicker">Certifications</div>
+    <h2>Certifications &amp; learning path</h2>
+    <p class="sec-intro">Deliberately building toward the Azure DevOps Engineer Expert track.</p>
+    <div class="cert-grid">
+      <div class="cert-card">
+        <div class="icon">☁️</div>
+        <div>
+          <h3>AZ-104: Microsoft Azure Administrator</h3>
+          <span class="status">In progress</span>
+          <p>Managing Azure identities, governance, storage, compute, and virtual networks.</p>
+        </div>
+      </div>
+      <div class="cert-card">
+        <div class="icon">🔁</div>
+        <div>
+          <h3>AZ-400: Azure DevOps Engineer Expert</h3>
+          <span class="status">Planned</span>
+          <p>Designing and implementing DevOps processes — CI/CD, IaC, security, and monitoring.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="contact">
+  <div class="wrap reveal">
+    <div class="contact-box">
+      <h2>Let's work together</h2>
+      <p>
+        Whether it's a legacy system that needs a safe pair of hands, a SQL Server database that needs
+        tuning, or a .NET codebase heading for the cloud — I'd love to hear about it.
+      </p>
+      <div class="contact-links">
+        <a class="btn btn-primary" href="mailto:Shahbaz.Ahmad@giantgroup.com">📧 Email me</a>
+        <a class="btn btn-ghost" href="https://github.com/sahmad555" target="_blank" rel="noopener">GitHub</a>
+        <a class="btn btn-ghost" href="https://www.linkedin.com/" target="_blank" rel="noopener">LinkedIn</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">© 2026 Shahbaz Ahmad · Built with plain HTML &amp; CSS · Hosted on GitHub Pages</div>
+</footer>
+
+<script>
+  const observer = new IntersectionObserver(
+    entries => entries.forEach(e => { if (e.isIntersecting) e.target.classList.add("visible"); }),
+    { threshold: 0.1 }
+  );
+  document.querySelectorAll(".reveal").forEach(el => observer.observe(el));
+</script>
+
+</body>
+</html>
